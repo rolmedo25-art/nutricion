@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F3F5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nutrición">
+<title>Nutrición</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#F2F3F5;--card:#FFFFFF;--line:#E3E5E9;--line2:#EEF0F3;--tx:#141A22;--mut:#5B6472;--acc:#1D6A8A;--acc2:#E6F0F4;--ok:#1B7A3D;--org:#C77A1C;--pur:#6B5BA8;--wat:#2F8FD0;--red:#B3261E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
+h1{margin:0;font-size:30px;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:48px;margin-bottom:10px}
+.daynav{display:flex;align-items:center}
+.daynav button{border:0;background:none;font-size:22px;width:40px;height:44px;color:var(--tx)}
+.daynav .daylbl{width:auto;font-size:16px;font-weight:500;padding:0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.row3{display:flex;justify-content:space-between;gap:8px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font-size:22px}.stat.ok b{color:var(--ok)}.stat.warn b{color:var(--org)}
+.muted{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+p{margin:0}
+.bar{height:10px;background:#E8EBEF;border-radius:6px;overflow:hidden;margin:12px 0}
+.bar.thin{height:6px;margin:6px 0 0}
+.bar i{display:block;height:100%;border-radius:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.macro{display:flex;flex-direction:column;gap:4px}
+.macro b{font-size:15px}
+.water{display:flex;align-items:center;gap:8px}
+.grow{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.big2{font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+.pill{min-width:44px;height:44px;padding:0 12px;border-radius:22px;border:1px solid #D5D9DF;background:#fff;font-weight:600;font-size:14px}
+.pill.dark{background:var(--tx);color:#fff;border-color:var(--tx)}
+.pill.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{width:100%;height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:16px;font-weight:600;margin-bottom:10px}
+.btn.sec{background:#fff;color:var(--tx);border:1px solid #D5D9DF;height:48px;font-size:15px}
+.btn:disabled{opacity:.45}
+.sec{font-size:13px;font-weight:600;color:var(--mut);letter-spacing:.04em;margin:18px 4px 8px}
+.list{padding:0}
+.meal{border-bottom:1px solid var(--line2)}
+.meal:last-child{border-bottom:0}
+.mhead{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px}
+.badge{width:36px;height:36px;border-radius:10px;background:var(--acc2);color:var(--acc);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.mname{flex:1;display:flex;flex-direction:column}
+.mname b{font-size:15px}
+.mk{font-size:15px;font-weight:600}
+.ent{display:flex;align-items:center;gap:6px;padding:4px 8px 8px 64px}
+.ent .grow b{font-size:14px;font-weight:500}
+.ico{width:40px;height:40px;border:0;background:none;color:var(--mut);display:flex;align-items:center;justify-content:center;border-radius:10px;flex:none}
+.ico.on{color:var(--org)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1px solid #D5D9DF;background:#fff;font-size:14px}
+.chip.on{background:var(--tx);color:#fff;border-color:var(--tx);font-weight:600}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--tx);background:#fff;border:1px solid #D5D9DF;border-radius:12px;padding:0 12px;height:48px}
+textarea{height:120px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;resize:vertical}
+.f{margin-bottom:12px}
+.inline{display:flex;gap:10px;align-items:flex-end}
+.inline>*{flex:1}
+.inline>button{flex:none}
+.pv{padding:12px 16px;border-bottom:1px solid var(--line2)}
+.pv:last-child{border-bottom:0}
+.pv .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.err{color:var(--red);font-size:13px}
+.tot{display:flex;justify-content:space-between;font-size:14px;margin:0 4px 12px}
+.fav{display:flex;align-items:center;gap:8px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--line2)}
+.fav:last-child{border-bottom:0}
+.empty{padding:16px;color:var(--mut);font-size:14px}
+svg text{font-family:inherit}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:var(--mut);height:52px;justify-content:center}
+nav.tabs button.on{color:var(--acc);font-weight:600}
+nav.tabs .fab{justify-self:center;margin-top:-30px;width:60px;height:60px;border-radius:30px;background:var(--acc);color:#fff;box-shadow:0 4px 12px rgba(20,26,34,.2)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90%}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs"></nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
